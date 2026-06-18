@@ -1,0 +1,6 @@
+{
+  "name": "E-Voting OSIS",
+  "description": "Aplikasi e-voting Ketua dan Wakil Ketua OSIS dengan fitur Quick Count interaktif, manajemen token, dan manajemen pasangan calon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

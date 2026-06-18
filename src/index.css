@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-slate-300);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-400);
+}
+
+/* Media Print Optimization */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Inter', sans-serif !important;
+  }
+
+  /* Hide non-printable interface components */
+  nav, 
+  header, 
+  footer, 
+  button, 
+  .no-print, 
+  #panel-btn-admin,
+  [role="dialog"],
+  .modal,
+  .alert-interactive-banner,
+  .admin-sub-tabs,
+  #cfg-voting-schedule {
+    display: none !important;
+  }
+
+  /* Remove outer layout bounds and make wrapper blocks transparent */
+  #root, 
+  main, 
+  .bg-slate-50, 
+  .max-w-7xl, 
+  .p-4, 
+  .p-6, 
+  .p-8, 
+  .sm\:p-8, 
+  .rounded-2xl {
+    display: block !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    min-height: unset !important;
+  }
+
+  /* Disable grid rendering on printing to prevent flex/grid cuts */
+  .grid, 
+  .grid-cols-1, 
+  .md\:grid-cols-3 {
+    display: block !important;
+  }
+
+  /* Hide any secondary sidebar/listing column inside admin dashboard that isn't the report */
+  .grid-cols-1 > div:not(:has(.print-document-container)),
+  .md\:grid-cols-3 > div:not(:has(.print-document-container)),
+  main > div > div:not(:has(.print-document-container)),
+  .bg-white:not(:has(.print-document-container)) {
+    display: none !important;
+  }
+
+  /* Clean print document styles */
+  .print-document-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 5mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  /* Match text color to maximum high-contrast pure black */
+  .print-document-container * {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+
+  /* Format tables cleanly with hard solid borders */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    margin-top: 15px !important;
+    margin-bottom: 20px !important;
+  }
+  
+  th, td {
+    border: 1px solid #000000 !important;
+    padding: 8px 12px !important;
+    font-size: 10pt !important;
+    color: #000000 !important;
+    background: transparent !important;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    font-weight: bold !important;
+  }
+
+  /* Signature columns layout forced to side-by-side flex columns */
+  .mt-8.grid.grid-cols-2 {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin-top: 50px !important;
+    gap: 0 !important;
+  }
+
+  .mt-8.grid.grid-cols-2 > div {
+    width: 45% !important;
+    display: block !important;
+    margin-top: 0 !important;
+  }
+}
+
+
